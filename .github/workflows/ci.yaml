@@ -68,7 +68,7 @@ jobs:
           FILES_TO_FORMAT="./**/*.{js|jsx|ts|tsx}"
           git diff --name-only HEAD~1 | grep -E "$FILES_TO_FORMAT" | xargs npx prettier --write
           # to see if any changes on the file which matched the pattern
-          if [ -z "$(git diff --name-only | grep -E "$FILES_TO_FORMAT")" ]; then
+          if [ -z "$(git diff --name-only HEAD~1 | grep -E "$FILES_TO_FORMAT")" ]; then
             echo "Code is already formatted, no need to format"
           else
             echo "Code is not formatted, formatting code"
