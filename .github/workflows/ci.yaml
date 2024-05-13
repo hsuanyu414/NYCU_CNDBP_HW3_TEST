@@ -51,16 +51,35 @@ jobs:
   # 使用任何 JavaScript Formatter 工具對本次 Commit 涵蓋的程式碼進行自動格式化。 (30)
   # 如果程式碼已經是格式化過的狀態，則不要再次 Format (也不要產生 Commit)。
   # 需要自動產生新的 Commit 來記錄格式化結果。
-  lint:
-    name: Node Code Formatter
+  format:
     runs-on: ubuntu-latest
     steps:
-    - name: Node Code Formatter
-      uses: MarvinJWendt/run-node-formatter@stable
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+      - name: checkout all
+        uses: actions/checkout@v4
+      - name: setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: install prettier
+        run: |
+          npm install prettier --no-save
+      - name: format the file which is commited in this push
+        run: |
+          echo "Start format"
+          FILES_TO_FORMAT=".*\.(js|ts|jsx|tsx)$"
+          git diff --name-only HEAD^ HEAD | grep -E $FILES_TO_FORMAT | xargs ./node_modules/.bin/prettier --write
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No files to format"
+            exit 0
+          fi
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          # add all the files which match the pattern
+          git add .
+          git commit -m "Format code"
+          git push
 
+          echo "Format(and push) done"
 
       # - name: install dependencies
       #   run: |
