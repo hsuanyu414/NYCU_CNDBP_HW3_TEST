@@ -1,0 +1,20 @@
+version: '3'
+services:
+  db-clusterip:
+    image: mongo # mongo 可直接用現成的 
+    ports:
+      - "27017:27017"
+
+  backend-clusterip:
+    build: 
+      context: backend
+    ports:
+      - "8888:8888"
+    depends_on:
+      - db-clusterip
+
+  frontend:
+    build: 
+      context: frontend
+    ports:
+      - "5173:5173"

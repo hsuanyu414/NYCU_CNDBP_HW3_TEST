@@ -1,0 +1,95 @@
+name: CI
+on: [push]
+jobs:
+  # execute the unit test in the repo, pass if all tests pass
+  # 執行 Repo 內的單元測試，全部測試通過該 Job 才算成功，否則失敗。
+  # test:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: checkout backend
+  #       uses: actions/checkout@v4
+  #       with:
+  #         sparse-checkout: 'backend'
+  #     - name: setup node
+  #       uses: actions/setup-node@v3
+  #       with:
+  #         node-version: '20'
+  #     - name: install dependencies
+  #       run: |
+  #         cd backend 
+  #         npm install
+  #     - name: run tests
+  #       run: |
+  #         cd backend
+  #         export GITHUB_ACTIONS=true
+  #         npm run test
+      # TASK 1 END
+
+      # 產生測試覆蓋率報表，若本次覆蓋率低於上次的覆蓋率則該 Job 失敗，反之則成功。 (30)
+      # 覆蓋率報表需要上傳至 Artifact 方便事後檢視。
+      # - name: Download coverage artifact
+      #   id: download-coverage
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: test-coverage-results
+      #     path: backend/test-results/coverage-final.json
+      #   continue-on-error: true
+      # - name: Set baseline on first run
+      #   if: steps.download-coverage.outputs.artifacts == 'false'
+
+      # - name: Compare coverage
+      #   run: |
+      #     cd backend
+      #     node scripts/compare-coverage.js
+      # - name: Archive test results
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: test-coverage-results
+      #     path: backend/test-results/coverage-final.json
+      # TASK 2 END
+
+  # 使用任何 JavaScript Formatter 工具對本次 Commit 涵蓋的程式碼進行自動格式化。 (30)
+  # 如果程式碼已經是格式化過的狀態，則不要再次 Format (也不要產生 Commit)。
+  # 需要自動產生新的 Commit 來記錄格式化結果。
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout all
+        uses: actions/checkout@v4
+      - name: setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: install prettier
+        run: |
+          npm install prettier
+      - name: format the file which is commited in this push
+        run: |
+          FILES_TO_FORMAT="./**/*.{js|jsx|ts|tsx}"
+          git diff --name-only HEAD~1 | grep -E "$FILES_TO_FORMAT" | xargs npx prettier --write
+          # to see if any changes on the file matched the pattern
+          if [[ -z $(git diff --name-only HEAD~1 | grep -E "$FILES_TO_FORMAT" | xargs npx prettier --check) ]]; then
+            echo "Code is already formatted, no need to format"
+          else
+            echo "Code is not formatted, formatting code"
+            git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config --global user.name "github-actions[bot]"
+            git add .
+            git commit -m "Autoformat code"
+            
+            git push 
+            # stuck here
+          fi
+          echo "Format(and push) done"
+
+      # - name: install dependencies
+      #   run: |
+      #     cd backend 
+      #     npm install
+      # - name: run format
+      #   run: |
+      #     cd backend
+      #     npm run format
+      # - name: commit changes
+      #   run: |
+      #     git config --global user.email "
