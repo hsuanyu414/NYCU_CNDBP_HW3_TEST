@@ -24,7 +24,6 @@ jobs:
           working-directory: ./frontend
           start: npm run dev -- --host 
           wait-on: 'http://localhost:5173'
-          headed: false
           command: npm run cy:test
 
   # ======================================== FRONTEND ========================================
