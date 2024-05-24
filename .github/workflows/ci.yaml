@@ -11,10 +11,12 @@ jobs:
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
+          working-directory: frontend
           build: npm install
           start: npm run dev -- --host 
           command: npm run cy:action_test
 
+    # backend-test:
 
 
   # ======================================== FRONTEND ========================================
