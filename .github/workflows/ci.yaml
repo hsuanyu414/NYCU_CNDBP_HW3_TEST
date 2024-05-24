@@ -24,7 +24,7 @@ jobs:
           working-directory: ./frontend
           start: npm run dev -- --host 
           wait-on: 'http://localhost:5173'
-          command: cypress run
+          command: npm run cy:action_test
 
 
   # ======================================== FRONTEND ========================================
