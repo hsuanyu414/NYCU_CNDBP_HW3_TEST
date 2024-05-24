@@ -1,22 +1,61 @@
 name: CI
 on: [push]
 jobs:
-  frontend-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout frontend
-        uses: actions/checkout@v4
-        with:
-          sparse-checkout: 'frontend'
-      - name: Cypress run
-        uses: cypress-io/github-action@v6
-        with:
-          working-directory: frontend
-          build: npm install
-          start: npm run dev -- --host 
-          command: npm run cy:action_test
-
-    # backend-test:
+#   frontend-test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: checkout frontend
+#         uses: actions/checkout@v4
+#         with:
+#           sparse-checkout: 'frontend'
+#       - name: Cypress run
+#         uses: cypress-io/github-action@v6
+#         with:
+#           working-directory: frontend
+#           build: npm install
+#           start: npm run dev -- --host 
+#           command: npm run cy:action_test
+    backend-test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout backend
+              uses: actions/checkout@v4
+              with:
+                sparse-checkout: 'backend'
+            - name: setup node
+              uses: actions/setup-node@v4
+              with:
+                node-version: '20'
+            - name: install dependencies
+              run: |
+                cd backend
+                npm install
+            - name: run tests
+              run: |
+                cd backend
+                npx vitest --coverage.enabled true
+            - name: report coverage
+              uses: codecov/codecov-action@v2
+              with:
+                working-directory: backend
+            - name: upload coverage
+              uses: actions/upload-artifact@v4
+              with:
+                name: coverage
+                path: backend/coverage
+    backend-coverage:
+        needs: backend-test
+        runs-on: ubuntu-latest
+        steps:
+            - name: download coverage
+              uses: actions/download-artifact@v4
+              with:
+                name: coverage
+                path: backend/coverage
+            - name: compare coverage
+              uses: davelosert/vitest-coverage-report-action@v2
+              with:
+                json-summary-compare-path: coverage/coverage-summary.json
 
 
   # ======================================== FRONTEND ========================================

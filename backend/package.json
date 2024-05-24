@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest run --coverage",
+    "test": "vitest run --coverage.enabled true",
     "format": "prettier '**/*.{js,ts}' --write",
     "build": "tsc",
     "start": "node dist/index.js",

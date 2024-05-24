@@ -1,14 +1,12 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   test: {
-    pool: 'forks', 
-    reporters: process.env.GITHUB_ACTIONS ? ['dot', 'github-actions'] : ['dot'],
-    outputFile: './test-result/test-result.json', 
     coverage: {
-      provider: 'v8',
-      reporter: ['json'],
-      reportsDirectory: './test-result'
+      // you can include other reporters, but 'json-summary' is required, json is recommended
+      reporter: ['text', 'json-summary', 'json'],
+      // If you want a coverage reports even if your tests are failing, include the reportOnFailure option
+      reportOnFailure: true,
     }
   }
-})
+});
