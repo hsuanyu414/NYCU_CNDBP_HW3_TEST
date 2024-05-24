@@ -43,19 +43,19 @@ jobs:
               with:
                 name: coverage
                 path: backend/coverage
-    backend-coverage:
-        needs: backend-test
-        runs-on: ubuntu-latest
-        steps:
-            - name: download coverage
-              uses: actions/download-artifact@v4
-              with:
-                name: coverage
-                path: backend/coverage
-            - name: compare coverage
-              uses: davelosert/vitest-coverage-report-action@v2
-              with:
-                json-summary-compare-path: coverage/coverage-summary.json
+    # backend-coverage:
+    #     needs: backend-test
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - name: download coverage
+    #           uses: actions/download-artifact@v4
+    #           with:
+    #             name: coverage
+    #             path: backend/coverage
+    #         - name: compare coverage
+    #           uses: davelosert/vitest-coverage-report-action@v2
+    #           with:
+    #             json-summary-compare-path: coverage/coverage-summary.json
 
 
   # ======================================== FRONTEND ========================================
