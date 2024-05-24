@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd frontend
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Run frontend
+        run: |
+          cd frontend
+          npm run dev -- --host &
+      - name: Cypress run
+        uses: cypress-io/github-action@v2
+        with:
+          working-directory: ./frontend
+          wait-on: 'http://localhost:5173'
+          command: npm run cy:test

@@ -65,6 +65,9 @@ jobs:
           npm install prettier --no-save
       - name: format the file which is commited in this push
         run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          
           echo "Start format"
           FILES_TO_FORMAT=".*\.(js|ts|jsx|tsx)$"
           git diff --name-only HEAD~1 HEAD | grep -E $FILES_TO_FORMAT | xargs ./node_modules/.bin/prettier --write
@@ -72,8 +75,6 @@ jobs:
             echo "No files to format"
             exit 0
           fi
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
           # add all the files which match the pattern
           git add .
           git commit -m "Format code"
