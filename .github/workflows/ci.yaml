@@ -1,7 +1,7 @@
 name: CI
 on: [push]
 jobs:
-  build:
+  frontend-test:
     runs-on: ubuntu-latest
     steps:
       - name: checkout frontend
@@ -12,7 +12,6 @@ jobs:
           working-directory: ./frontend
           build: npm install
           start: npm run dev -- --host 
-          wait-on: 'http://localhost:5173'
           command: npm run cy:action_test
 
 
