@@ -23,14 +23,12 @@ jobs:
           cd frontend
           npm run dev -- --host &
       - name: Cypress run
-        uses: cypress-io/github-action@v4
+        uses: cypress-io/github-action@v6
         with:
           working-directory: ./frontend
-          wait-on: 'http://localhost:5173'
+          wait-on: 'http://127.0.0.1:5173'
+          headed: false
           command: npm run cy:test
-          browser: chrome
-          headless: true
-          fail-on: failed
 
   # ======================================== FRONTEND ========================================
 
