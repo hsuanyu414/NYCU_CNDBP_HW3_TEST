@@ -26,9 +26,10 @@ jobs:
         uses: cypress-io/github-action@v2
         with:
           working-directory: ./frontend
-          wait-on: 'http://localhost:5173'
+          wait-on: 'http://localhost:5173 timeout=60'
           command: npm run cy:test
           browser: chrome
+          fail-on: failed
 
   # ======================================== FRONTEND ========================================
 
