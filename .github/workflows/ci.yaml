@@ -18,15 +18,12 @@ jobs:
           else
             npm install
           fi
-      - name: Run frontend
-        run: |
-          cd frontend
-          npm run dev -- --host &
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
           working-directory: ./frontend
-          wait-on: 'http://127.0.0.1:5173'
+          start: npm run dev -- --host 
+          wait-on: 'http://localhost:5173'
           headed: false
           command: npm run cy:test
 
