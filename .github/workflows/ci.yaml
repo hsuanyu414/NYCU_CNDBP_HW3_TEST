@@ -28,6 +28,8 @@ jobs:
           working-directory: ./frontend
           wait-on: 'http://localhost:5173'
           command: npm run cy:test
+          browser: chrome
+
   # ======================================== FRONTEND ========================================
 
   # execute the unit test in the repo, pass if all tests pass
