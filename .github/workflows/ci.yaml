@@ -1,7 +1,6 @@
 name: CI
 on: [push]
 jobs:
-
 #   frontend-test:
 #     runs-on: ubuntu-latest
 #     steps:
@@ -43,7 +42,7 @@ jobs:
               uses: actions/upload-artifact@v4
               with:
                 name: coverage
-                path: coverage
+                path: backend/coverage
     backend-coverage:
         needs: backend-test
         runs-on: ubuntu-latest
