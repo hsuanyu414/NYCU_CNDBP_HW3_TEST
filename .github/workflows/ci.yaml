@@ -54,7 +54,7 @@ jobs:
             - name: download coverage
               uses: actions/download-artifact@v4
               with:
-                name: coverage-${{ github.head_ref }}
+                name: coverage
                 path: coverage
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
