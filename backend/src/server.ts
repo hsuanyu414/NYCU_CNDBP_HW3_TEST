@@ -11,8 +11,46 @@ export const serverOf: () => FastifyInstance = () => {
   })
 
   server.register(TodoRouter, { prefix: '/api' })
-
+  
   return server
+
+  if (false) {
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+    console.log('Server is running on http://localhost:3000')
+  }
 }
 
 export const serverStart: (appConfig: AppConfig) => (server: FastifyInstance) => Promise<FastifyInstance> =
