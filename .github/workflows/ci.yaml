@@ -74,9 +74,6 @@ jobs:
         needs: [backend-test-new, backend-coverage-old]
         if: always()
         steps:
-            - name: skip if no old coverage
-              if: ${{ needs.backend-coverage-old.result == 'failure' }}
-              run: exit 0
             - name: checkout compare_coverage.js
               uses: actions/checkout@v4
               with:
@@ -87,7 +84,7 @@ jobs:
                 name: coverage-new
                 path: backend/coverage-new
             - name: download old coverage
-              if: 
+              if: ${{ needs.backend-coverage-old.result == 'success' }}
               uses: actions/download-artifact@v4
               with:
                 name: coverage-old
@@ -96,7 +93,6 @@ jobs:
               uses: actions/setup-node@v4
               with:
                 node-version: '20'
-
             - name: run compare
               run: |
                 cd backend
