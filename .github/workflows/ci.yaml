@@ -75,7 +75,6 @@ jobs:
     backend-coverage-compare:
         runs-on: ubuntu-latest
         needs: [backend-test-new, backend-coverage-old]
-        if: always()
         steps:
             - name: checkout compare_coverage.js
               uses: actions/checkout@v4
@@ -87,7 +86,6 @@ jobs:
                 name: coverage-new
                 path: backend/coverage-new
             - name: download old coverage
-              if: ${{ needs.backend-coverage-old.result == 'success' }}
               uses: actions/download-artifact@v4
               with:
                 name: coverage-old
