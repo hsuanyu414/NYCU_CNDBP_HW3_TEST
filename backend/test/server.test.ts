@@ -5,6 +5,28 @@ describe('Server Testing', () => {
   const server = serverOf()
 
   test('When send a GET request to /ping, it should return status code 200', async () => {
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
+    console.log('123')
     // act: send a GET request to /ping
     const response = await server.inject({
       method: 'GET',
