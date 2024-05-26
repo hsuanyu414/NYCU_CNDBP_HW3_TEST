@@ -72,6 +72,7 @@ jobs:
     backend-coverage-compare:
         runs-on: ubuntu-latest
         needs: [backend-test-new, backend-coverage-old]
+        if: always()
         steps:
             - name: skip if no old coverage
               if: ${{ needs.backend-coverage-old.result == 'failure' }}
