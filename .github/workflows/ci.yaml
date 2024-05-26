@@ -73,6 +73,10 @@ jobs:
         runs-on: ubuntu-latest
         needs: [backend-test-new, backend-coverage-old]
         steps:
+            - name: checkout compare_coverage.js
+              uses: actions/checkout@v4
+              with:
+                sparse-checkout: 'backend/compare_coverage.js'
             - name: download new coverage
               uses: actions/download-artifact@v4
               with:
@@ -87,14 +91,10 @@ jobs:
               uses: actions/setup-node@v4
               with:
                 node-version: '20'
-            - name: checkout compare_coverage.js
-              uses: actions/checkout@v4
-              with:
-                sparse-checkout: 'backend/compare_coverage.js'
+
             - name: run compare
               run: |
                 cd backend
-                ls
                 node compare_coverage.js ./coverage-old/coverage-summary.json ./coverage-new/coverage-summary.json
   # ======================================== FRONTEND ========================================
 
