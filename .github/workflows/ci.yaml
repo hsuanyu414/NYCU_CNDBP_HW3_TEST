@@ -55,6 +55,7 @@ jobs:
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
               with:
+                working-directory: backend
                 json-summary-compare-path: coverage/coverage-summary.json
 
 
