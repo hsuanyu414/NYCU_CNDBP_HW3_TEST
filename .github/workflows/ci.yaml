@@ -35,7 +35,7 @@ jobs:
                 cd backend
                 npx vitest --coverage.enabled true
             - name: report coverage
-              uses: codecov/codecov-action@v2
+              uses: davelosert/vitest-coverage-report-action@v2
               with:
                 working-directory: backend
             - name: upload coverage
@@ -61,7 +61,6 @@ jobs:
               with:
                 vite-config-path: backend/vitest.config.ts
                 json-summary-compare-path: coverage/coverage-summary.json
-                file-coverage-mode: all
 
 
   # ======================================== FRONTEND ========================================
