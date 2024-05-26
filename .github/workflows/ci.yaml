@@ -59,8 +59,7 @@ jobs:
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
               with:
-                vite-config-path: backend
-                json-summary-path: coverage/coverage-summary.json
+                vite-config-path: backend/vite.config.js
                 json-summary-compare-path: coverage/coverage-summary.json
                 file-coverage-mode: all
 
