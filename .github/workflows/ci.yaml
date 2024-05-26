@@ -63,8 +63,8 @@ jobs:
             - name: run tests
               continue-on-error: true
               run: |
-                cd backend
                 touch ./coverage/coverage-summary.json
+                cd backend
                 npx vitest --coverage.enabled true && exit 1
             - name: upload coverage
               uses: actions/upload-artifact@v4
