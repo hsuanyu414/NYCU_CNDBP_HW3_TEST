@@ -15,7 +15,7 @@ jobs:
 #           build: npm install
 #           start: npm run dev -- --host 
 #           command: npm run cy:action_test
-    backend-test:
+    backend-test-new:
         runs-on: ubuntu-latest
         steps:
             - name: checkout backend
@@ -42,34 +42,56 @@ jobs:
             - name: upload coverage
               uses: actions/upload-artifact@v4
               with:
-                name: coverage-${{ github.head_ref }}
+                name: coverage-new
                 path: backend/coverage
-    backend-coverage:
-        needs: backend-test
+    backend-coverage-old:
         runs-on: ubuntu-latest
         steps:
-            - name: checkout backend
+            - name: checkout backend old coverage
               uses: actions/checkout@v4
               with:
+                ref: ${{ github.event.before }}
                 sparse-checkout: 'backend'
-            - name: download coverage
+            - name: setup node
+              uses: actions/setup-node@v4
+              with:
+                node-version: '20'
+            - name: install dependencies
+              run: |
+                cd backend
+                npm install
+            - name: run tests
+              run: |
+                cd backend
+                npx vitest --coverage.enabled true
+            - name: upload coverage
+              uses: actions/upload-artifact@v4
+              with:
+                name: coverage-old
+                path: backend/coverage
+    backend-coverage-compare:
+        runs-on: ubuntu-latest
+        needs: [backend-test-new, backend-coverage-old]
+        steps:
+            - name: download new coverage
               uses: actions/download-artifact@v4
               with:
-                name: coverage-${{ github.event.before }}
-                path: coverage-before
+                name: coverage-new
+                path: backend/coverage-new
+            - name: download old coverage
               uses: actions/download-artifact@v4
               with:
-                name: coverage-${{ github.head_ref }}
-                path: coverage
-            
-            - name: compare coverage
-              uses: davelosert/vitest-coverage-report-action@v2
+                name: coverage-old
+                path: backend/coverage-old
+            - name: setup node
+              uses: actions/setup-node@v4
               with:
-                vite-config-path: backend/vitest.config.ts
-                json-summary-compare-path: coverage-before/coverage-summary.json
-              
-
-
+                node-version: '20'
+            - name: run compare
+              run: |
+                cd backend
+                ls
+                node compare_coverage.js ./coverage-old/coverage-summary.json ./coverage-new/coverage-summary.json
   # ======================================== FRONTEND ========================================
 
   # execute the unit test in the repo, pass if all tests pass
