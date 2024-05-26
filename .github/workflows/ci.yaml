@@ -50,14 +50,17 @@ jobs:
         steps:
             - name: checkout backend old coverage
               uses: actions/checkout@v4
+              continue-on-error: true
               with:
                 ref: ${{ github.event.before }}
                 sparse-checkout: 'backend'
             - name: setup node
               uses: actions/setup-node@v4
+              continue-on-error: true
               with:
                 node-version: '20'
             - name: install dependencies
+              continue-on-error: true
               run: |
                 cd backend
                 npm install
