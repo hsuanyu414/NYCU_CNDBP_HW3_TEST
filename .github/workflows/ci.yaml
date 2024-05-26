@@ -15,7 +15,7 @@ jobs:
 #           build: npm install
 #           start: npm run dev -- --host 
 #           command: npm run cy:action_test
-    backend-testa:
+    backend-test:
         runs-on: ubuntu-latest
         steps:
             - name: checkout backend
@@ -35,6 +35,7 @@ jobs:
                 cd backend
                 npx vitest --coverage.enabled true
             - name: report coverage
+              if: always()
               uses: davelosert/vitest-coverage-report-action@v2
               with:
                 working-directory: backend
