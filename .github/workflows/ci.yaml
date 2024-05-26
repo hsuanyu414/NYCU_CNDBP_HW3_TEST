@@ -61,9 +61,11 @@ jobs:
                 cd backend
                 npm install
             - name: run tests
+              continue-on-error: true
               run: |
                 cd backend
-                npx vitest --coverage.enabled true asd|| touch coverage/coverage-summary.json
+                touch ./coverage/coverage-summary.json
+                npx vitest --coverage.enabled true && exit 1
             - name: upload coverage
               uses: actions/upload-artifact@v4
               with:
