@@ -66,7 +66,6 @@ jobs:
                 cd backend
                 mkdir coverage
                 touch coverage/coverage-summary.json
-                exit 1
                 npx vitest --coverage.enabled true 
             - name: upload coverage
               uses: actions/upload-artifact@v4
