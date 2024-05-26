@@ -42,7 +42,7 @@ jobs:
             - name: upload coverage
               uses: actions/upload-artifact@v4
               with:
-                name: coverage-${{ github.sha }}
+                name: coverage-${{ github.head_ref }}
                 path: backend/coverage
     backend-coverage:
         needs: backend-test
@@ -57,6 +57,11 @@ jobs:
               with:
                 name: coverage-${{ github.event.before }}
                 path: coverage-before
+              uses: actions/download-artifact@v4
+              with:
+                name: coverage-${{ github.head_ref }}
+                path: coverage
+            
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
               with:
