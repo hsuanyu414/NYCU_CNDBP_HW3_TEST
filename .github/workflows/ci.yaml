@@ -56,12 +56,12 @@ jobs:
               uses: actions/download-artifact@v4
               with:
                 name: coverage-${{ github.event.before }}
-                path: coverage
+                path: coverage-before
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
               with:
                 vite-config-path: backend/vitest.config.ts
-                json-summary-compare-path: coverage/coverage-summary.json
+                json-summary-compare-path: coverage-before/coverage-summary.json
               
 
 
