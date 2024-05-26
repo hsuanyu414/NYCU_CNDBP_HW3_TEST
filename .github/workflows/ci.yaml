@@ -38,8 +38,6 @@ jobs:
               uses: codecov/codecov-action@v2
               with:
                 working-directory: backend
-                json-summary-file: ./coverage/backend/coverage-summary.json
-                json-final-file: ./coverage/backend/coverage-final.json
             - name: upload coverage
               uses: actions/upload-artifact@v4
               with:
@@ -57,9 +55,7 @@ jobs:
             - name: compare coverage
               uses: davelosert/vitest-coverage-report-action@v2
               with:
-                working-directory: backend
-                json-summary-compare-path: coverage/backend/coverage-summary.json
-                json-final-compare-path: coverage/backend/coverage-final.json
+                json-summary-compare-path: coverage/coverage-summary.json
 
 
   # ======================================== FRONTEND ========================================
