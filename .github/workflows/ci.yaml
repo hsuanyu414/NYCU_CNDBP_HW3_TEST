@@ -47,6 +47,10 @@ jobs:
         needs: backend-test
         runs-on: ubuntu-latest
         steps:
+            - name: checkout backend
+              uses: actions/checkout@v4
+              with:
+                sparse-checkout: 'backend'
             - name: download coverage
               uses: actions/download-artifact@v4
               with:
