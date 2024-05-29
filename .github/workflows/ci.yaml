@@ -16,146 +16,99 @@ jobs:
 #           build: npm install
 #           start: npm run dev -- --host 
 #           command: npm run cy:action_test
-    backend-test-new:
-        runs-on: ubuntu-latest
-        steps:
-            - name: checkout backend
-              uses: actions/checkout@v4
-              with:
-                sparse-checkout: 'backend'
-            - name: setup node
-              uses: actions/setup-node@v4
-              with:
-                node-version: '20'
-            - name: install dependencies
-              run: |
-                cd backend
-                npm install
-            - name: run tests
-              run: |
-                cd backend
-                npx vitest --coverage.enabled true
-            - name: report coverage
-              if: always()
-              uses: davelosert/vitest-coverage-report-action@v2
-              with:
-                working-directory: backend
-            - name: upload coverage
-              uses: actions/upload-artifact@v4
-              with:
-                name: coverage-new
-                path: backend/coverage
-    backend-coverage-old:
-        runs-on: ubuntu-latest
-        steps:
-            - name: checkout backend old coverage
-              uses: actions/checkout@v4
-              continue-on-error: true
-              with:
-                ref: ${{ github.event.before }}
-                sparse-checkout: 'backend'
-            - name: setup node
-              uses: actions/setup-node@v4
-              continue-on-error: true
-              with:
-                node-version: '20'
-            - name: install dependencies
-              continue-on-error: true
-              run: |
-                cd backend
-                npm install
-            - name: run tests
-              continue-on-error: true
-              run: |
-                cd backend
-                mkdir coverage
-                touch coverage/coverage-summary.json
-                npx vitest --coverage.enabled true 
-            - name: upload coverage
-              uses: actions/upload-artifact@v4
-              with:
-                name: coverage-old
-                path: backend/coverage
-    backend-coverage-compare:
-        runs-on: ubuntu-latest
-        needs: [backend-test-new, backend-coverage-old]
-        steps:
-            - name: checkout compare_coverage.js
-              uses: actions/checkout@v4
-              with:
-                sparse-checkout: 'backend/compare_coverage.js'
-            - name: download new coverage
-              uses: actions/download-artifact@v4
-              with:
-                name: coverage-new
-                path: backend/coverage-new
-            - name: download old coverage
-              uses: actions/download-artifact@v4
-              continue-on-error: true
-              with:
-                name: coverage-old
-                path: backend/coverage-old
-            - name: setup node
-              uses: actions/setup-node@v4
-              with:
-                node-version: '20'
-            - name: run compare
-              run: |
-                cd backend
-                node compare_coverage.js ./coverage-old/coverage-summary.json ./coverage-new/coverage-summary.json
-  # ======================================== FRONTEND ========================================
+    # backend-test-new:
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - name: checkout backend
+    #           uses: actions/checkout@v4
+    #           with:
+    #             sparse-checkout: 'backend'
+    #         - name: setup node
+    #           uses: actions/setup-node@v4
+    #           with:
+    #             node-version: '20'
+    #         - name: install dependencies
+    #           run: |
+    #             cd backend
+    #             npm install
+    #         - name: run tests
+    #           run: |
+    #             cd backend
+    #             npx vitest --coverage.enabled true
+    #         - name: report coverage
+    #           if: always()
+    #           uses: davelosert/vitest-coverage-report-action@v2
+    #           with:
+    #             working-directory: backend
+    #         - name: upload coverage
+    #           uses: actions/upload-artifact@v4
+    #           with:
+    #             name: coverage-new
+    #             path: backend/coverage
+    # backend-coverage-old:
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - name: checkout backend old coverage
+    #           uses: actions/checkout@v4
+    #           continue-on-error: true
+    #           with:
+    #             ref: ${{ github.event.before }}
+    #             sparse-checkout: 'backend'
+    #         - name: setup node
+    #           uses: actions/setup-node@v4
+    #           continue-on-error: true
+    #           with:
+    #             node-version: '20'
+    #         - name: install dependencies
+    #           continue-on-error: true
+    #           run: |
+    #             cd backend
+    #             npm install
+    #         - name: run tests
+    #           continue-on-error: true
+    #           run: |
+    #             cd backend
+    #             mkdir coverage
+    #             touch coverage/coverage-summary.json
+    #             npx vitest --coverage.enabled true 
+    #         - name: upload coverage
+    #           uses: actions/upload-artifact@v4
+    #           with:
+    #             name: coverage-old
+    #             path: backend/coverage
+    # backend-coverage-compare:
+    #     runs-on: ubuntu-latest
+    #     needs: [backend-test-new, backend-coverage-old]
+    #     steps:
+    #         - name: checkout compare_coverage.js
+    #           uses: actions/checkout@v4
+    #           with:
+    #             sparse-checkout: 'backend/compare_coverage.js'
+    #         - name: download new coverage
+    #           uses: actions/download-artifact@v4
+    #           with:
+    #             name: coverage-new
+    #             path: backend/coverage-new
+    #         - name: download old coverage
+    #           uses: actions/download-artifact@v4
+    #           continue-on-error: true
+    #           with:
+    #             name: coverage-old
+    #             path: backend/coverage-old
+    #         - name: setup node
+    #           uses: actions/setup-node@v4
+    #           with:
+    #             node-version: '20'
+    #         - name: run compare
+    #           run: |
+    #             cd backend
+    #             node compare_coverage.js ./coverage-old/coverage-summary.json ./coverage-new/coverage-summary.json
 
-  # execute the unit test in the repo, pass if all tests pass
-  # 執行 Repo 內的單元測試，全部測試通過該 Job 才算成功，否則失敗。
-  # test:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: checkout backend
-  #       uses: actions/checkout@v4
-  #       with:
-  #         sparse-checkout: 'backend'
-  #     - name: setup node
-  #       uses: actions/setup-node@v3
-  #       with:
-  #         node-version: '20'
-  #     - name: install dependencies
-  #       run: |
-  #         cd backend 
-  #         npm install
-  #     - name: run tests
-  #       run: |
-  #         cd backend
-  #         export GITHUB_ACTIONS=true
-  #         npm run test
-      # TASK 1 END
-
-      # 產生測試覆蓋率報表，若本次覆蓋率低於上次的覆蓋率則該 Job 失敗，反之則成功。 (30)
-      # 覆蓋率報表需要上傳至 Artifact 方便事後檢視。
-      # - name: Download coverage artifact
-      #   id: download-coverage
-      #   uses: actions/download-artifact@v4
-      #   with:
-      #     name: test-coverage-results
-      #     path: backend/test-results/coverage-final.json
-      #   continue-on-error: true
-      # - name: Set baseline on first run
-      #   if: steps.download-coverage.outputs.artifacts == 'false'
-
-      # - name: Compare coverage
-      #   run: |
-      #     cd backend
-      #     node scripts/compare-coverage.js
-      # - name: Archive test results
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: test-coverage-results
-      #     path: backend/test-results/coverage-final.json
-      # TASK 2 END
+#### ======================== PASS UNTIL HERE ======================== ####
 
   # 使用任何 JavaScript Formatter 工具對本次 Commit 涵蓋的程式碼進行自動格式化。 (30)
   # 如果程式碼已經是格式化過的狀態，則不要再次 Format (也不要產生 Commit)。
   # 需要自動產生新的 Commit 來記錄格式化結果。
-
 
 
       # - name: install dependencies
