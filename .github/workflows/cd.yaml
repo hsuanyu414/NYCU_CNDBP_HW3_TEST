@@ -7,7 +7,7 @@ on: [push]
   #     - closed
 jobs:
   compile-docker-image-backend:
-    if: ${{ github.event.pull_request.merged }}
+    # if: ${{ github.event.pull_request.merged }}
     runs-on: ubuntu-latest
     steps:
       - name: checkout backend
@@ -24,6 +24,6 @@ jobs:
         run: |
           cd backend
           # login to ghcr.io
-          docker build -t ghcr.io/${{ github.repository_owner }}/HW4-backend:latest .
-          docker push ghcr.io/${{ github.repository_owner }}/HW4-backend:latest
+          docker build -t ghcr.io/${{ github.repository_owner }}/hw4-backend:latest .
+          docker push ghcr.io/${{ github.repository_owner }}/hw4-backend:latest
 
