@@ -6,7 +6,7 @@ on: [push]
   #   types:
   #     - closed
 jobs:
-  compile-docker-image-and-push-backend:
+  build-and-push-backend:
     # if: ${{ github.event.pull_request.merged }}
     runs-on: ubuntu-latest
     permissions:
@@ -29,7 +29,7 @@ jobs:
           # login to ghcr.io
           docker build -t ghcr.io/${{ github.repository_owner }}/hw4-backend:latest .
           docker push ghcr.io/${{ github.repository_owner }}/hw4-backend:latest
-  compile-docker-image-and-push-frontend:
+  build-and-push-frontend:
     # if: ${{ github.event.pull_request.merged }}
     runs-on: ubuntu-latest
     permissions:
@@ -52,3 +52,17 @@ jobs:
           # login to ghcr.io
           docker build -t ghcr.io/${{ github.repository_owner }}/hw4-frontend:latest .
           docker push ghcr.io/${{ github.repository_owner }}/hw4-frontend:latest
+  deploy:
+    needs: [build-and-push-backend, compile-docker-image-and-push-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: configure kubectl
+        run: |
+          echo "${{ secrets.KUBE_CONFIG }}" > kubeconfig
+          mkdir -p ~/.kube
+          mv kubeconfig ~/.kube/config
+      - name: deploy
+        run: |
+          kubectl apply -f k8s

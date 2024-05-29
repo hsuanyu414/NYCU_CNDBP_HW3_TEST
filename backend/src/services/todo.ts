@@ -9,6 +9,7 @@ export const getTodos: () => Promise<Array<Todo>> = async () => {
 }
 
 export const addTodo: (todoBody: TodoBody) => Promise<Todo> = async (todoBody) => {
+  console.log("Hello")
   const newTodo = await repo.createTodo({
     ...todoBody
   })
@@ -20,36 +21,6 @@ export const updateTodoStatus: (id: string, newStatus: boolean) => Promise<Todo 
   return todo
 }
 export const deleteTodo: (id: string) => Promise<ModifyResult<Todo>> = async (id) => {
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
-  console.log('123')
   const result = await repo.deleteTodoById(id)
   return result
 }
