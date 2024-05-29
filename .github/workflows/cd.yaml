@@ -9,6 +9,9 @@ jobs:
   compile-docker-image-backend:
     # if: ${{ github.event.pull_request.merged }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: checkout backend
         uses: actions/checkout@v4
