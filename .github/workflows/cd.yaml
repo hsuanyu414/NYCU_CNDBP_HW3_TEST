@@ -1,10 +1,10 @@
 name: CD
-on: 
-  pull_request:
-    branches:
-      - main
-    types:
-      - closed
+on: [push] 
+  # pull_request:
+  #   branches:
+  #     - main
+  #   types:
+  #     - closed
 jobs:
   compile-docker-image-backend:
     if: ${{ github.event.pull_request.merged }}
