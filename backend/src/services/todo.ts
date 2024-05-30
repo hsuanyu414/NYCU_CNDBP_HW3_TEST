@@ -9,7 +9,6 @@ export const getTodos: () => Promise<Array<Todo>> = async () => {
 }
 
 export const addTodo: (todoBody: TodoBody) => Promise<Todo> = async (todoBody) => {
-  console.log("Hello")
   const newTodo = await repo.createTodo({
     ...todoBody
   })

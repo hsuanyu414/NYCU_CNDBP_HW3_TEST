@@ -62,7 +62,7 @@ spec:
     spec:
       containers:
         - name: backend-container
-          image: ghcr.io/hsuanyu414/hw4-backend
+          image: ghcr.io/hsuanyu414/hw4-backend:latest
           ports: 
             - containerPort: 8888
           livenessProbe:
@@ -89,7 +89,7 @@ spec:
     spec:
       containers:
         - name: frontend-container
-          image: ghcr.io/hsuanyu414/hw4-frontend
+          image: ghcr.io/hsuanyu414/hw4-frontend:latest
           ports: 
             - containerPort: 5173
           livenessProbe:
