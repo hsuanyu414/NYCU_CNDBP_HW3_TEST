@@ -36,3 +36,4 @@ const raiseFailure = () => {
 
 process.argv.length === 4 ? compareCoverage(process.argv[2], process.argv[3]) : raiseFailure();
 
+
