@@ -4,7 +4,7 @@ import { Todo } from '../types/todo'
 
 const todoSchema: mongoose.Schema = new mongoose.Schema(
   {
-                                                    name: {
+    name: {
       type: String,
       required: true
     },

@@ -11,7 +11,7 @@ export const serverOf: () => FastifyInstance = () => {
   })
 
   server.register(TodoRouter, { prefix: '/api' })
-  
+
   return server
 }
 

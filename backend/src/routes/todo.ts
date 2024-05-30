@@ -14,7 +14,7 @@ export const TodoRouter = (server: FastifyInstance, opts: RouteShorthandOptions,
   server.get('/v1/todos', async (request, reply) => {
     try {
       const todos = await getTodos()
-      return reply.status(200).send({ todos , msg: 'test new' })
+      return reply.status(200).send({ todos, msg: 'test new' })
     } catch (error) {
       server.log.error(`GET /v1/todos Error: ${error}`)
       return reply.status(500).send(`[Server Error]: ${error}`)
