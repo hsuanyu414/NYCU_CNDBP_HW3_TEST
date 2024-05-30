@@ -18,9 +18,9 @@ jobs:
           node-version: '20'
       - name: install prettier
         run: npm install -g prettier
-      - name: prettier
+      - name: prettier (only format .js/.ts/.jsx/.tsx)
         run: |
-          npx prettier --write .
+          npx prettier --write "**/*.{js,ts,jsx,tsx}"
       - name: commit
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
