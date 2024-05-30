@@ -1,18 +1,39 @@
-name: CI
 on: [push]
 jobs:
-# 
-#   frontend-test:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: checkout frontend
-#         uses: actions/checkout@v4
-#         with:
-#           sparse-checkout: 'frontend'
-#       - name: Cypress run
-#         uses: cypress-io/github-action@v6
-#         with:
-#           working-directory: frontend
+  # 使用任何 JavaScript Formatter 工具對本次 Commit 涵蓋的程式碼進行自動格式化。 (30)
+  # 如果程式碼已經是格式化過的狀態，則不要再次 Format (也不要產生 Commit)。
+  # 需要自動產生新的 Commit 來記錄格式化結果。
+  format:
+    runs-on: ubuntu-latest
+    permissions:                # Job-level permissions configuration starts here
+      contents: write           # 'write' access to repository contents
+      pull-requests: write      # 'write' access to pull requests
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: get changed files
+        id: get_changed_files
+        uses: tj-actions/changed-files@v44
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install prettier
+        run: npm install -g prettier
+      - name: prettier (only format changed files in extension js,ts,jsx,tsx)
+        run: |
+          CHANGE_FILES_IN_EXT=$(echo ${{ steps.get_changed_files.outputs.modified_files }} | tr ' ' '\n' | grep -E '\.(js|ts|jsx|tsx)$' | tr '\n' ' ')
+          npx prettier --write $CHANGE_FILES_IN_EXT
+      - name: commit
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git diff --quiet && git diff --staged --quiet || git commit -am 'Format code'
+      - name: push
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ${{ github.ref }}                directory: frontend
 #           build: npm install
 #           start: npm run dev -- --host 
 #           command: npm run cy:action_test
